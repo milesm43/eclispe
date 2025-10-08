@@ -1,0 +1,25 @@
+body
+{
+	  background-color: grey;
+	  justify-content: center;
+	  align-items: left;
+}
+lable
+{
+	  display: inline-block;
+	  color: black;
+}
+input
+{
+	width: 20%;
+	padding: 10px;
+	border: 1px solid #ccc;
+	border-radius: 5px;
+	font-size: 14px;
+}
+
+button:hover
+{
+	background-color: grey;
+	color: blue;
+}
