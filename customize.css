@@ -1,6 +1,6 @@
 body
 {
-	  background-color: grey;
+	  background-color: coral;
 	  justify-content: center;
 	  align-items: left;
 }
@@ -14,7 +14,7 @@ input
 	width: 20%;
 	padding: 10px;
 	border: 1px solid #ccc;
-	border-radius: 5px;
+	border-radius: 52px;
 	font-size: 14px;
 }
 
@@ -22,4 +22,9 @@ button:hover
 {
 	background-color: grey;
 	color: blue;
+}
+total cost
+{
+	right: 50px;
+	
 }

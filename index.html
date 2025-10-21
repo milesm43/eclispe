@@ -5,20 +5,25 @@
     <script src= "arithmetic.js"></script>
 <body>
         <h2>Add items to the cart and checkout when your done</h2>
-        <label for="enter word">enter quanities of item:</label>
-        <input type="text" id= "wordenter" autofocus placeholder="enter amount" ><br><br>
-        <button type="submit" id="btnenter">ENTER</button> 
-        <button type ="submit" id="btnclearwords">clear list</button>  
+        <h3>step 1. Select item you want to order</h3>
+        <select id="options">
+          <option value="Slice of cake">1.cake $4</option>
+          <option value="Chocolate bar">2.chocolate $1.50</option>
+          <option value="Lolipop">3.lolipop $1</option>
+          <option value="Cotton candy">4.cotton candy $2</option>
+          <option value="Sourpatch kids">5.sourpatch kids $2</option>
+        </select><br><br>
+        <h3>step 2. enter amount of item you want to order </h3>
+        <label for="wordenter">enter quanities of item:</label>
+        <input type="number" id= "wordenter" min="1" autofocus placeholder="enter amount"><br><br>
+        <h3>Step 3. click add to cart to add item or clear cart to clear list.</h3>
+        <button type="submit" id="btnenter">add to cart</button> 
+        <button type ="submit" id="btnclearwords">clear cart</button> <br><br> 
+        <h3>Items ordered:</h3>
         <ul id="cmbwordlist"></ul>
-        
-       <label for="cars">Choose a car:</label>
-
-     <select id="options">
-      <option value="1.cake">cake</option>
-      <option value="2.chocolate">chocolate</option>
-      <option value="3.lolipop">lolipop</option>
-      <option value="4.mike">mike</option>
-    </select>
+    
+    <h1>Total cost:</h1>
+    <label for="recipt" id ="recipt"></label> <br><br>
         
 </body>
 </html>

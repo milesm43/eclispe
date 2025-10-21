@@ -1,55 +1,90 @@
-window.addEventListener("load",addListener);
-allwords = [];
-wordlength = 0;
+"use strict";
+
+let allwords = [];
+let total = 0;
+
+window.addEventListener("load", addListener);
 
 function addListener()
 {
-	 document.getElementById("btnenter").addEventListener("click",enterinfo);
-	 document.getElementById("btnclearwords").addEventListener("click",clearlist);
-	 
+    document.getElementById("btnenter").addEventListener("click", enterinfo);
+    document.getElementById("btnclearwords").addEventListener("click", clearlist);
 }
-function showords()
+
+function showords() 
 {
-	wordlist = document.getElementById("cmbwordlist")
-	wordlist.innerHTML = ""; /*clears list befor repopulating*/
-	wordlen = allwords.length;
-	
-	for(i=0; i<=wordlen-1; i++)
+    let wordlist = document.getElementById("cmbwordlist");
+    wordlist.innerHTML = "";
+    for(let i = 0; i<allwords.length; i++) 
 	{
-		li = document.createElement("li");
-		li.textContent = allwords[i];
-		wordlist.appendChild(li);
-	}
+        let option = document.createElement("option"); /*creates the option element*/
+        option.textContent = allwords[i];
+
+        wordlist.appendChild(option);  /* adds dropdown input to list*/
+    }
 }
+
 function enterinfo()
-{
-	numentelement = document.getElementById("wordenter");
-	numenter = numentelement.value;
-	item  = document.createElement("items")
-	item
+ {
+    let numentelement = document.getElementById("options");/*gets dropdown value*/
+    let numenter = numentelement.value;
+    let items = numentelement.value;
+    let money = 0;
+	let itemult = document.createElement("itemult");
+    let wordented = document.getElementById("wordenter");/*gets number input value*/
+	itemult = wordented.value;
 	
-	
-	if(numenter !== "")
+    switch(items)/*determines items value*/
 	{
-	allwords.push(numenter);
-	numentelement.value = "";
-	numentelement.focus();
-	showords();
-	}
-	else
+        case "Slice of cake":
+            money = 4;
+			money = money * itemult; /*multiplys cost of singlar item by amount ordered*/
+            break;
+        case "Chocolate bar":
+            money = 1.50;
+			money = money * itemult;
+            break;
+        case "Lolipop":
+            money = 1.00;
+			money = money * itemult;
+            break;
+        case "Cotton candy":
+            money = 2;
+			money = money * itemult;
+            break;
+		case "Sourpatch kids":
+			money =2;
+			money = money * itemult;
+			break;
+        default:
+            alert("wrong");
+            break;
+    }
+
+    
+
+    if (numenter !== "" || itemult !== 0) 
 	{
-		alert("enter a word");
-		document.getElementById("wordenter").focus();
-	}
+        allwords.push(numenter);
+        numentelement.value = "";
+        numentelement.focus();
+		total += money;/*adds cost of recenly purchased item to total*/
+		total += 2.99;
+		document.getElementById("recipt").textContent = "Your total including a $2.99 shipping tax is $" + total;
+        showords();
+    }
+    else 
+	{
+       alert("select a item with the amount shown");
+       document.getElementById("wordenter").focus();
+    }
 }
-function clearlist()
+
+function clearlist() 
 {
-	for(i=0;i<=wordlen-1; i++)
-	{
-		allwords.pop();
-	}
-	enterinfo();
-	document.getElementById("wordenter").value = 0;
+    allwords = [];
+    showords();
+    document.getElementById("wordenter").value = "";/*clears order list*/
+    document.getElementById("recipt").textContent = "";
 	document.getElementById("wordenter").focus();
-	
 }
